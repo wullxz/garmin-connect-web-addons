@@ -8,11 +8,13 @@
 // @match        https://connect.garmin.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=garmin.com
 // @require      https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js 
-// @grant        none
+// @grant        unsafeWindow
 // ==/UserScript==
 
 var weightLossAvgDone = false;
 const GARMIN_BASE_URL = "https://connect.garmin.com/app/";
+const HEADER_NAV_SELECTOR = 'div[class^=TopHeaderBarView_headerItems__]';
+const USER_PREFS = unsafeWindow.VIEWER_USERPREFERENCES;
 
 (function () {
     'use strict';
@@ -20,7 +22,7 @@ const GARMIN_BASE_URL = "https://connect.garmin.com/app/";
     console.log("Trying to add new event handler for notifications removal link...");
     var ivid = setInterval(() => {
         try {
-            var notifications_menu = document.querySelector('a[data-original-title="Requests & Notifications"]');
+            var notifications_menu = document.querySelector('button[aria-label="Requests & Notifications"]');
             notifications_menu.addEventListener("click", addRemoveLink);
             clearInterval(ivid);
         } catch (error) {
@@ -34,7 +36,7 @@ const GARMIN_BASE_URL = "https://connect.garmin.com/app/";
         addAverageWeeklyWeightLossWaiter();
     }
 
-    waitForElement('div.header-nav', addLikeAllButton);
+    waitForElement(HEADER_NAV_SELECTOR, addLikeAllButton);
 })();
 
 // ------------- General functions ------------- //
@@ -53,18 +55,20 @@ function waitForElement(selector, callback) {
 
 // ------------- Like All Button ------------- //
 
-function getOwnProfileGUID(profileIcon) {
-    var profileIcon = document.querySelector('div.header-nav-item.user-profile');
+function getOwnProfileGUID() {
+    /*var profileIcon = document.querySelector('div.header-nav-item.user-profile');
     var profileLink = profileIcon ? profileIcon.querySelector('a') : null;
     var profileGUID = profileLink ? profileLink.getAttribute('href').split('/').pop() : null;
     console.log("Own Profile GUID: " + profileGUID);
-    return profileGUID;
+    return profileGUID; */
+    console.log("Own Profile GUID: " + USER_PREFS.displayName);
+    return USER_PREFS.displayName;
 }
 
 function addLikeAllButton() {
     var likeAllButton = $('<div class="like-all-nav-item header-nav-item" style="height: 60px; width: 50px;"><a href="#" class="header-nav-link icon-heart" aria-label="Like All" data-original-title="Like All" data-rel="tooltip"></a></div>');
     likeAllButton.on('click', likeAll);
-    var headerNav = document.querySelector('div.header-nav');
+    var headerNav = document.querySelector(HEADER_NAV_SELECTOR);
     if (headerNav) {
         $(headerNav).prepend(likeAllButton[0]);
     }
@@ -195,7 +199,9 @@ function addAverageWeeklyWeightLoss(tbody) {
 function addRemoveLink() {
     var ivid = setInterval(() => {
         try {
-            var noti_header = document.querySelector('div.notifications-header');
+            var noti_header = document.querySelector('div[class^="InboxSection_sectionHeader__"]');
+            console.log("notification header:");
+            console.log(noti_header);
             /*var link = '<a href="#" id="remove-all-notifications" class="section-name">Remove all notifications!</a>';
             var div = document.createElement('div');
             div.classList.add('section-header');
@@ -216,6 +222,8 @@ function addRemoveLink() {
 }
 
 function removeNotifications() {
-    var notif = document.querySelector('div.notifications');
+    var notif = document.querySelector('div[class^="Inbox_menu__"]');
     notif.querySelectorAll('button.icon-dismiss').forEach((el) => { el.click() });
+    notif.querySelectorAll('button[aria-label="Dismiss"]').forEach((el) => { el.click() });
 }
+
