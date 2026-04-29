@@ -5,6 +5,7 @@
 // @description  Adds some convenience stuff to Garmin Connect
 // @author       wullxz
 // @updateURL    https://github.com/wullxz/garmin-connect-web-addons/raw/refs/heads/main/GarminAddons.user.js
+// @downloadURL  https://github.com/wullxz/garmin-connect-web-addons/raw/refs/heads/main/GarminAddons.user.js
 // @match        https://connect.garmin.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=garmin.com
 // @require      https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js 
