@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Garmin Addons
 // @namespace    http://tampermonkey.net/
-// @version      2026-01-15
+// @version      2026-04-29
 // @description  Adds some convenience stuff to Garmin Connect
 // @author       wullxz
 // @updateURL    https://github.com/wullxz/garmin-connect-web-addons/raw/refs/heads/main/GarminAddons.user.js
