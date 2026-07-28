@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Garmin Addons
 // @namespace    http://tampermonkey.net/
-// @version      2026-04-29
+// @version      2026-07-28
 // @description  Adds some convenience stuff to Garmin Connect
 // @author       wullxz
 // @updateURL    https://github.com/wullxz/garmin-connect-web-addons/raw/refs/heads/main/GarminAddons.user.js
@@ -201,6 +201,10 @@ function addRemoveLink() {
     var ivid = setInterval(() => {
         try {
             var noti_header = document.querySelector('div[class^="InboxSection_sectionHeader__"]');
+            if (noti_header.querySelector('#remove-all-notifications')) {
+                console.log("Remove all notifications button already present!");
+                return;
+            }
             console.log("notification header:");
             console.log(noti_header);
             /*var link = '<a href="#" id="remove-all-notifications" class="section-name">Remove all notifications!</a>';
@@ -223,7 +227,7 @@ function addRemoveLink() {
 }
 
 function removeNotifications() {
-    var notif = document.querySelector('div[class^="Inbox_menu__"]');
+    var notif = document.querySelector('div[class^="InboxContent_menu__"]');
     notif.querySelectorAll('button.icon-dismiss').forEach((el) => { el.click() });
     notif.querySelectorAll('button[aria-label="Dismiss"]').forEach((el) => { el.click() });
 }
